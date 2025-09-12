@@ -2,6 +2,8 @@ import os
 import google.generativeai as genai
 from dotenv import load_dotenv
 from .models import ItineraryResponse
+import asyncio
+from typing import Optional
 import json
 import re
 
@@ -45,31 +47,38 @@ You MUST follow these rules:
 
 class ItineraryService:
     def __init__(self):
-        self.model = genai.GenerativeModel('gemini-2.5-pro')
+        self.model = genai.GenerativeModel('gemini-2.5-flash')
 
-    def generate(self, prompt: str) -> ItineraryResponse:
+    async def generate(self, prompt: str, timeout_seconds: float = 60.0) -> ItineraryResponse:
         full_prompt = f"{SYSTEM_PROMPT}\n\nUser Request: {prompt}"
-        
+
         try:
-            response = self.model.generate_content(full_prompt)
-            
-            # Clean the response text to ensure it's a valid JSON string
-            # Remove potential markdown code blocks and leading/trailing whitespace
+            response = await asyncio.wait_for(
+                self._generate_async(full_prompt),
+                timeout=timeout_seconds
+            )
+
             cleaned_text = re.sub(r'^```json\s*|\s*```$', '', response.text, flags=re.MULTILINE).strip()
 
-            # Parse the cleaned text into a dictionary
             json_data = json.loads(cleaned_text)
-            
-            # Validate the dictionary against the Pydantic model
-            # This will raise a ValidationError if the structure is incorrect
+
             return ItineraryResponse.parse_obj(json_data)
 
-        except (json.JSONDecodeError, Exception) as e:
-            # In a real application, you would log the error in more detail
-            print(f"Error generating or parsing itinerary: {e}")
+        except asyncio.TimeoutError:
+            raise Exception("AI 模型響應超時，請稍後再試")
+        except json.JSONDecodeError as e:
+            print(f"Error parsing JSON: {e}")
             print(f"Raw AI response was: {response.text if 'response' in locals() else 'No response'}")
-            # Re-raise a generic exception to be caught by the API layer
-            raise Exception("Failed to generate a valid itinerary from the AI model.")
+            raise Exception("生成結果格式錯誤，請重新嘗試")
+        except Exception as e:
+            print(f"Error generating itinerary: {e}")
+            if 'response' in locals():
+                print(f"Raw AI response was: {response.text}")
+            raise Exception("生成行程失敗，請稍後再試")
+
+    async def _generate_async(self, prompt: str):
+        loop = asyncio.get_event_loop()
+        return await loop.run_in_executor(None, lambda: self.model.generate_content(prompt))
 
 # Create a single instance of the service to be used by the API
 itinerary_service = ItineraryService()

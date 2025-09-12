@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Travel Way</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .bg-image {
+            background-image: url('https://storage.googleapis.com/pai-images/e7e930f764a74288b8f2195f269a91d2.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+<div class="min-h-screen flex flex-col">
+<header class="w-full p-6 flex justify-between items-center bg-gray-900 bg-opacity-50">
+<div class="text-3xl font-bold tracking-widest">
+<span class="text-cyan-400">未旅</span>
+<span class="text-base font-light tracking-wider">TRAVEL WAY</span>
+</div>
+<nav>
+<a class="mx-3 hover:text-cyan-400 transition-colors" href="#">關於我們</a>
+<a class="mx-3 hover:text-cyan-400 transition-colors" href="#">行程探索</a>
+<a class="mx-3 hover:text-cyan-400 transition-colors" href="#">聯絡我們</a>
+</nav>
+</header>
+<main class="flex-grow flex items-center justify-center bg-image">
+<div class="text-center bg-gray-900 bg-opacity-70 p-12 rounded-lg backdrop-blur-sm">
+<h1 class="text-5xl font-bold mb-4">探索未知，定義你的旅程</h1>
+<p class="text-xl mb-8 text-gray-300">輸入目的地、天數與興趣，讓我們為您打造專屬行程</p>
+<form class="max-w-4xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+<div class="flex flex-col items-start">
+<label class="mb-2 text-sm font-medium text-gray-400" for="destination">想去的地方</label>
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                    location_on
+                                </span>
+<input class="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-cyan-500" id="destination" placeholder="例如：東京" type="text"/>
+</div>
+</div>
+<div class="flex flex-col items-start">
+<label class="mb-2 text-sm font-medium text-gray-400" for="days">旅遊天數</label>
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                    calendar_today
+                                </span>
+<input class="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-cyan-500" id="days" placeholder="例如：5" type="number"/>
+</div>
+</div>
+<div class="flex flex-col items-start col-span-1 md:col-span-2">
+<label class="mb-2 text-sm font-medium text-gray-400" for="interests">興趣 (以逗號分隔)</label>
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                    interests
+                                </span>
+<input class="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-cyan-500" id="interests" placeholder="例如：美食, 購物, 歷史古蹟" type="text"/>
+</div>
+</div>
+</div>
+<button class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-6 rounded-lg transition-colors text-lg shadow-lg shadow-cyan-500/30" type="submit">
+<span class="material-symbols-outlined align-middle mr-2">
+                            send
+                        </span>
+                        自動生成行程
+                    </button>
+</form>
+</div>
+</main>
+</div>
+
+</body></html>

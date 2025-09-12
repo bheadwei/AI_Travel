@@ -20,9 +20,12 @@
 - **API 文檔**：自動生成 Swagger/OpenAPI 文檔
 
 ### 前端 (Frontend)
-- **技術棧**：原生 HTML5, CSS3, JavaScript (ES6+)
+- **技術棧**：React 19, React Router v7, Tailwind CSS v4
+- **表單處理**：React Hook Form
+- **HTTP 客戶端**：Axios
+- **建置工具**：Vite
 - **設計**：響應式設計，支援桌面和行動裝置
-- **功能**：即時 API 呼叫、載入狀態、錯誤處理
+- **功能**：多頁面路由、即時 API 呼叫、載入狀態、錯誤處理
 
 ### 專案結構
 ```
@@ -34,10 +37,25 @@ AI_Travel/
 │   │   ├── services.py     # 行程生成服務
 │   │   └── __init__.py
 │   └── requirements.txt    # Python 依賴
-├── frontend/               # 靜態前端檔案
-│   ├── index.html         # 主頁面
-│   ├── style.css          # 樣式表
-│   └── script.js          # 前端邏輯
+├── frontend/               # 前端應用程式
+│   ├── react-app/          # React 前端應用
+│   │   ├── src/
+│   │   │   ├── components/ # React 組件
+│   │   │   │   ├── common/ # 共用組件
+│   │   │   │   ├── forms/  # 表單組件
+│   │   │   │   ├── layouts/# 佈局組件
+│   │   │   │   └── pages/  # 頁面組件
+│   │   │   ├── hooks/      # 自定義 Hooks
+│   │   │   ├── services/   # API 服務
+│   │   │   ├── utils/      # 工具函數
+│   │   │   ├── App.jsx     # 主應用組件
+│   │   │   └── main.jsx    # 應用入口
+│   │   ├── package.json    # Node.js 依賴
+│   │   └── start-dev.sh    # 開發環境啟動腳本
+│   ├── image/              # 設計參考圖片
+│   ├── index.html          # 舊版靜態頁面 (保留)
+│   ├── style.css           # 舊版樣式 (保留)
+│   └── script.js           # 舊版邏輯 (保留)
 ├── docs/                  # 專案文檔
 │   ├── 01_Travel_prd.md   # 產品需求文件
 │   ├── 03_SA.md           # 系統架構文件
@@ -66,13 +84,21 @@ python3 --version
 # 檢查 pip 是否可用
 pip --version
 
+# 檢查 Node.js 版本 (需要 18+)
+node --version
+
+# 檢查 npm 是否可用
+npm --version
+
 # 檢查 Poetry (可選，但推薦)
 poetry --version
 ```
 
 **最低需求**：
 - Python 3.12 或更高版本
+- Node.js 18 或更高版本
 - pip (Python 套件管理器)
+- npm (Node.js 套件管理器)
 - 網路連線 (用於 API 呼叫)
 - 現代瀏覽器 (Chrome, Firefox, Safari, Edge)
 
@@ -220,15 +246,25 @@ curl http://localhost:8000/
 # http://localhost:8000/ (API 狀態)
 ```
 
-### 🌐 步驟 6：啟動前端介面
+### 🌐 步驟 6：設定前端環境
 
-**方法 A：直接開啟 HTML 檔案**
+**方法 A：使用 React 應用 (推薦)**
 ```bash
-# 在檔案管理器中找到 frontend/index.html
-# 雙擊開啟，或右鍵選擇「用瀏覽器開啟」
+# 進入 React 前端目錄
+cd frontend/react-app
+
+# 安裝 Node.js 依賴
+npm install
+
+# 使用開發腳本啟動 (自動檢查環境)
+chmod +x start-dev.sh
+./start-dev.sh
+
+# 或手動啟動開發伺服器
+npm run dev
 ```
 
-**方法 B：使用本地伺服器 (推薦)**
+**方法 B：使用舊版靜態頁面**
 ```bash
 # 開啟新的終端視窗
 cd frontend
@@ -241,24 +277,32 @@ python -m http.server 3000
 ```
 
 **訪問前端介面**：
-- 開啟瀏覽器
-- 訪問：http://localhost:3000
-- 您應該看到 AI Travel Planner 的介面
+- **React 應用**：http://localhost:5173 (Vite 開發伺服器)
+- **舊版靜態頁面**：http://localhost:3000
+- 您應該看到 AI Travel Planner 的現代化介面
 
 ### ✅ 步驟 7：測試完整功能
 
-1. **測試前端介面**
-   - 在文字框中輸入：`3天東京家庭旅遊，專注於動漫和寺廟`
+1. **測試 React 前端介面**
+   - 訪問：http://localhost:5173
+   - 在表單中輸入：`3天東京家庭旅遊，專注於動漫和寺廟`
+   - 點擊「Generate Itinerary」按鈕
+   - 系統會自動導航到載入頁面，然後顯示結果
+
+2. **測試舊版靜態介面**
+   - 訪問：http://localhost:3000
+   - 在文字框中輸入相同的旅遊需求
    - 點擊「Generate Itinerary」按鈕
    - 等待 AI 生成行程
 
-2. **檢查後端日誌**
+3. **檢查後端日誌**
    - 在後端終端中應該看到 API 請求日誌
    - 確認沒有錯誤訊息
 
-3. **驗證回應**
-   - 前端應該顯示生成的行程
-   - 包含標題、每日主題和活動安排
+4. **驗證回應**
+   - React 版本：多頁面導航，包含載入動畫和結果展示
+   - 舊版：單頁面顯示生成的行程
+   - 兩者都應包含標題、每日主題和活動安排
 
 ### 🔍 故障排除
 
@@ -271,44 +315,128 @@ python -m http.server 3000
    # 如果版本過低，請升級 Python 或使用 pyenv
    ```
 
-2. **依賴安裝失敗**
+2. **Node.js 版本不符**
    ```bash
-   # 清理並重新安裝
+   # 檢查版本
+   node --version
+   # 如果版本過低，請升級 Node.js 到 18+
+   ```
+
+3. **依賴安裝失敗**
+   ```bash
+   # Python 依賴
    pip cache purge
    pip install --upgrade pip
    pip install -r requirements.txt
+   
+   # Node.js 依賴
+   cd frontend/react-app
+   rm -rf node_modules package-lock.json
+   npm install
    ```
 
-3. **API 金鑰錯誤**
+4. **API 金鑰錯誤**
    ```bash
    # 檢查 .env 檔案
    cat backend/.env
    # 確認金鑰格式正確且沒有多餘的空格
    ```
 
-4. **端口被占用**
+5. **端口被占用**
    ```bash
    # 檢查端口使用情況
-   lsof -i :8000  # Linux/WSL
+   lsof -i :8000  # 後端端口
+   lsof -i :5173  # 前端端口
    # 或使用不同端口
    uvicorn app.main:app --reload --port 8001
+   npm run dev -- --port 5174
    ```
 
-5. **CORS 錯誤**
+6. **CORS 錯誤**
    - 確保使用本地伺服器而非直接開啟 HTML 檔案
    - 檢查瀏覽器開發者工具中的錯誤訊息
+   - 確認前端和後端都在正確的端口運行
+
+7. **React 應用無法啟動**
+   ```bash
+   # 檢查 Node.js 和 npm 版本
+   node --version
+   npm --version
+   
+   # 清理並重新安裝
+   cd frontend/react-app
+   rm -rf node_modules package-lock.json
+   npm install
+   npm run dev
+   ```
 
 ### 🎯 快速驗證清單
 
 完成所有步驟後，您應該能夠：
 
-- [ ] 在瀏覽器中看到 AI Travel Planner 介面
+**React 前端 (推薦)**：
+- [ ] 在 http://localhost:5173 看到現代化的 AI Travel Planner 介面
 - [ ] 輸入旅遊需求並成功生成行程
+- [ ] 體驗多頁面導航流程 (首頁 → 載入 → 結果)
+- [ ] 在結果頁面切換不同的視圖模式
+
+**舊版靜態前端**：
+- [ ] 在 http://localhost:3000 看到 AI Travel Planner 介面
+- [ ] 輸入旅遊需求並成功生成行程
+
+**後端服務**：
 - [ ] 在 http://localhost:8000/docs 看到 API 文檔
 - [ ] 後端日誌顯示正常的 API 請求
 - [ ] 沒有錯誤訊息或警告
 
 **如果所有項目都完成，恭喜！您已成功設定 AI Travel Planner MVP！** 🎉
+
+## 🎨 前端架構說明
+
+### React 應用特色
+
+**現代化技術棧**：
+- **React 19** - 最新版本的 React 框架，提供更好的性能和開發體驗
+- **React Router v7** - 現代路由解決方案，支援程式化導航
+- **Tailwind CSS v4** - 實用優先的 CSS 框架，快速構建響應式介面
+- **React Hook Form** - 高效能表單處理，內建驗證功能
+- **Vite** - 快速建置工具，提供即時熱重載
+
+**頁面流程**：
+1. **首頁** (`/`) - 行程需求輸入表單
+2. **載入頁面** (`/loading`) - 顯示 AI 生成進度
+3. **輸出頁面** (`/output`) - 行程結果展示
+4. **時間軸視圖** (`/itinerary/timeline`) - 詳細行程時間軸
+5. **卡片視圖** (`/itinerary/card`) - 卡片式行程展示
+
+**設計系統**：
+- **色彩方案**：深藍灰背景 (`#111722`)，藍色強調 (`#0d40a5`)
+- **字體**：Space Grotesk 和 Noto Sans
+- **響應式設計**：支援桌面和行動裝置
+- **無障礙設計**：符合 WCAG 標準
+
+### 開發工具
+
+**快速啟動腳本**：
+```bash
+# 使用自動化腳本 (推薦)
+cd frontend/react-app
+chmod +x start-dev.sh
+./start-dev.sh
+```
+
+**手動啟動**：
+```bash
+cd frontend/react-app
+npm install
+npm run dev
+```
+
+**建置生產版本**：
+```bash
+npm run build
+npm run preview
+```
 
 ## 📖 API 使用說明
 

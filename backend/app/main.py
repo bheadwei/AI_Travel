@@ -33,10 +33,14 @@ async def generate_itinerary(request: ItineraryRequest):
         raise HTTPException(status_code=400, detail="Prompt cannot be empty.")
 
     try:
-        # Call the service to generate the itinerary
-        itinerary = itinerary_service.generate(request.prompt)
+        # Call the service to generate the itinerary (async)
+        itinerary = await itinerary_service.generate(request.prompt)
         return itinerary
     except Exception as e:
-        # Catch exceptions from the service layer (e.g., AI model failure, parsing error)
-        # and return a generic 500 error to the client.
-        raise HTTPException(status_code=500, detail=str(e))
+        detail = str(e)
+        if "超時" in detail:
+            raise HTTPException(status_code=504, detail="服務響應超時，請稍後再試")
+        if "格式錯誤" in detail:
+            raise HTTPException(status_code=422, detail="生成結果格式錯誤，請重新嘗試")
+        # Generic 500
+        raise HTTPException(status_code=500, detail=detail)
