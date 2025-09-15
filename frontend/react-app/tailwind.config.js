@@ -17,10 +17,9 @@ export default {
       },
       fontFamily: {
         'space-grotesk': ['Space Grotesk', 'Noto Sans', 'sans-serif'],
+        'noto-sans': ['Noto Sans TC', 'sans-serif'],
       }
     },
   },
-  plugins: [
-    require('@tailwindcss/forms'),
-  ],
+  plugins: [],
 }

@@ -29,7 +29,7 @@ const TravelForm = ({ onSubmit, loading = false, error = '', onErrorClear }) => 
             想去的地方
           </label>
           <div className="relative w-full">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
               location_on
             </span>
             <input
@@ -52,7 +52,7 @@ const TravelForm = ({ onSubmit, loading = false, error = '', onErrorClear }) => 
             旅遊天數
           </label>
           <div className="relative w-full">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
               calendar_today
             </span>
             <input
@@ -77,7 +77,7 @@ const TravelForm = ({ onSubmit, loading = false, error = '', onErrorClear }) => 
             興趣 (以逗號分隔)
           </label>
           <div className="relative w-full">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
               interests
             </span>
             <input
@@ -108,7 +108,7 @@ const TravelForm = ({ onSubmit, loading = false, error = '', onErrorClear }) => 
         disabled={loading}
         className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-6 rounded-lg transition-colors text-lg shadow-lg shadow-cyan-500/30"
       >
-        <span className="material-symbols-outlined align-middle mr-2">
+        <span className="material-symbols-outlined align-middle mr-2 text-xl">
           send
         </span>
         自動生成行程
