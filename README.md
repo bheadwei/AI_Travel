@@ -20,10 +20,11 @@
 - **API 文檔**：自動生成 Swagger/OpenAPI 文檔
 
 ### 前端 (Frontend)
-- **技術棧**：React 19, React Router v7, Tailwind CSS v4
+- **技術棧**：React 19, React Router v7, Tailwind CSS v3.4
 - **表單處理**：React Hook Form
 - **HTTP 客戶端**：Axios
-- **建置工具**：Vite
+- **建置工具**：Vite 7.1
+- **字體**：Noto Sans TC, Space Grotesk, Material Icons
 - **設計**：響應式設計，支援桌面和行動裝置
 - **功能**：多頁面路由、即時 API 呼叫、載入狀態、錯誤處理
 
@@ -41,17 +42,22 @@ AI_Travel/
 │   ├── react-app/          # React 前端應用
 │   │   ├── src/
 │   │   │   ├── components/ # React 組件
-│   │   │   │   ├── common/ # 共用組件
-│   │   │   │   ├── forms/  # 表單組件
-│   │   │   │   ├── layouts/# 佈局組件
-│   │   │   │   └── pages/  # 頁面組件
+│   │   │   │   ├── common/ # 共用組件 (Header, Button, LoadingSpinner 等)
+│   │   │   │   ├── forms/  # 表單組件 (TravelForm)
+│   │   │   │   ├── layouts/# 佈局組件 (Layout)
+│   │   │   │   └── pages/  # 頁面組件 (HomePage, LoadingPage, OutputPage 等)
+│   │   │   ├── contexts/   # React Context (AppContext, NavigationContext)
 │   │   │   ├── hooks/      # 自定義 Hooks
 │   │   │   ├── services/   # API 服務
-│   │   │   ├── utils/      # 工具函數
+│   │   │   ├── utils/      # 工具函數和常數
+│   │   │   ├── styles/     # 樣式檔案
 │   │   │   ├── App.jsx     # 主應用組件
-│   │   │   └── main.jsx    # 應用入口
+│   │   │   ├── main.jsx    # 應用入口
+│   │   │   └── index.css   # 全域樣式
 │   │   ├── package.json    # Node.js 依賴
-│   │   └── start-dev.sh    # 開發環境啟動腳本
+│   │   ├── tailwind.config.js # Tailwind CSS 配置
+│   │   ├── postcss.config.js  # PostCSS 配置
+│   │   └── vite.config.js     # Vite 配置
 │   ├── image/              # 設計參考圖片
 │   ├── index.html          # 舊版靜態頁面 (保留)
 │   ├── style.css           # 舊版樣式 (保留)
@@ -64,8 +70,10 @@ AI_Travel/
 ├── tests/                 # 測試程式碼
 │   ├── test_api.py        # API 測試
 │   └── __init__.py
+├── files/                 # 專案檔案
 ├── pyproject.toml         # Poetry 專案配置
 ├── poetry.lock           # 依賴鎖定檔案
+├── GEMINI.md             # Gemini API 使用說明
 └── README.md             # 專案說明
 ```
 
@@ -277,16 +285,16 @@ python -m http.server 3000
 ```
 
 **訪問前端介面**：
-- **React 應用**：http://localhost:5173 (Vite 開發伺服器)
+- **React 應用**：http://localhost:5173 或 http://localhost:5174 (Vite 開發伺服器，自動選擇可用端口)
 - **舊版靜態頁面**：http://localhost:3000
 - 您應該看到 AI Travel Planner 的現代化介面
 
 ### ✅ 步驟 7：測試完整功能
 
 1. **測試 React 前端介面**
-   - 訪問：http://localhost:5173
-   - 在表單中輸入：`3天東京家庭旅遊，專注於動漫和寺廟`
-   - 點擊「Generate Itinerary」按鈕
+   - 訪問：http://localhost:5173 或 http://localhost:5174
+   - 在表單中輸入：目的地「東京」、天數「3」、興趣「美食,購物,歷史古蹟」
+   - 點擊「自動生成行程」按鈕
    - 系統會自動導航到載入頁面，然後顯示結果
 
 2. **測試舊版靜態介面**
@@ -347,9 +355,10 @@ python -m http.server 3000
    # 檢查端口使用情況
    lsof -i :8000  # 後端端口
    lsof -i :5173  # 前端端口
+   lsof -i :5174  # 前端備用端口
    # 或使用不同端口
    uvicorn app.main:app --reload --port 8001
-   npm run dev -- --port 5174
+   npm run dev -- --port 5175
    ```
 
 6. **CORS 錯誤**
@@ -375,10 +384,11 @@ python -m http.server 3000
 完成所有步驟後，您應該能夠：
 
 **React 前端 (推薦)**：
-- [ ] 在 http://localhost:5173 看到現代化的 AI Travel Planner 介面
+- [ ] 在 http://localhost:5173 或 http://localhost:5174 看到現代化的 AI Travel Planner 介面
 - [ ] 輸入旅遊需求並成功生成行程
 - [ ] 體驗多頁面導航流程 (首頁 → 載入 → 結果)
 - [ ] 在結果頁面切換不同的視圖模式
+- [ ] 確認樣式與設計稿一致，包含背景圖片和 Material Icons
 
 **舊版靜態前端**：
 - [ ] 在 http://localhost:3000 看到 AI Travel Planner 介面
@@ -393,14 +403,32 @@ python -m http.server 3000
 
 ## 🎨 前端架構說明
 
+### 樣式系統修正
+
+**已修正的樣式問題**：
+- ✅ **Tailwind CSS 配置**：從 v4 降級到 v3.4.0 確保穩定性
+- ✅ **字體載入**：正確載入 Noto Sans TC 和 Material Icons
+- ✅ **Layout 結構**：簡化 Header 組件，與設計稿保持一致
+- ✅ **背景圖片**：確保旅遊背景圖片正確顯示
+- ✅ **Material Icons**：修正圖標顯示和對齊問題
+- ✅ **響應式設計**：確保在不同裝置上正確顯示
+
+**樣式特色**：
+- 深色主題設計，使用 `bg-gray-900` 背景
+- 青色強調色 (`text-cyan-400`) 用於品牌元素
+- 毛玻璃效果 (`backdrop-blur-sm`) 用於內容區域
+- 完整的 Material Icons 支援
+- 響應式網格佈局
+
 ### React 應用特色
 
 **現代化技術棧**：
 - **React 19** - 最新版本的 React 框架，提供更好的性能和開發體驗
 - **React Router v7** - 現代路由解決方案，支援程式化導航
-- **Tailwind CSS v4** - 實用優先的 CSS 框架，快速構建響應式介面
+- **Tailwind CSS v3.4** - 實用優先的 CSS 框架，快速構建響應式介面
 - **React Hook Form** - 高效能表單處理，內建驗證功能
-- **Vite** - 快速建置工具，提供即時熱重載
+- **Vite 7.1** - 快速建置工具，提供即時熱重載
+- **Material Icons** - Google Material Design 圖標系統
 
 **頁面流程**：
 1. **首頁** (`/`) - 行程需求輸入表單
@@ -410,10 +438,11 @@ python -m http.server 3000
 5. **卡片視圖** (`/itinerary/card`) - 卡片式行程展示
 
 **設計系統**：
-- **色彩方案**：深藍灰背景 (`#111722`)，藍色強調 (`#0d40a5`)
-- **字體**：Space Grotesk 和 Noto Sans
+- **色彩方案**：深藍灰背景 (`#111722`)，青色強調 (`#0ea5e9`)
+- **字體**：Noto Sans TC (中文), Space Grotesk (英文), Material Icons
 - **響應式設計**：支援桌面和行動裝置
 - **無障礙設計**：符合 WCAG 標準
+- **背景圖片**：旅遊主題背景，支援毛玻璃效果
 
 ### 開發工具
 
